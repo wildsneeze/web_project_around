@@ -1,9 +1,13 @@
 export class Card {
-    constructor(data, templateSelector, handleCardClick) {
+    constructor(data, userId, templateSelector, handlers) {
+        this.id = data._id;
         this.name = data.name;
         this.link = data.link;
+        this.ownerId = data.owner;
+        this.liked = data.isLiked;
+        this.userId = userId;
         this.templateSelector = templateSelector;
-        this.handleCardClick = handleCardClick;
+        this.handlers = handlers;
         this.element = this.getTemplate();
         this.title = this.element.querySelector(".card__title");
         this.image = this.element.querySelector(".card__image");
@@ -21,21 +25,32 @@ export class Card {
         this.title.textContent = this.name;
         this.image.src = this.link;
         this.image.alt = this.name;
+        this.renderLike();
+        if (this.ownerId !== this.userId) {
+            this.deleteButton.remove();
+        }
         this.setEventListeners();
         return this.element;
     }
-    handleLike() {
-        this.likeButton.classList.toggle("card__like-button_is-active");
+    getId() {
+        return this.id;
     }
-    handleDelete() {
+    isLiked() {
+        return this.liked;
+    }
+    setLikeStatus(isLiked) {
+        this.liked = isLiked;
+        this.renderLike();
+    }
+    removeCard() {
         this.element.remove();
     }
-    handleImageClick() {
-        this.handleCardClick(this.name, this.link);
+    renderLike() {
+        this.likeButton.classList.toggle("card__like-button_is-active", this.liked);
     }
     setEventListeners() {
-        this.likeButton.addEventListener("click", () => this.handleLike());
-        this.deleteButton.addEventListener("click", () => this.handleDelete());
-        this.image.addEventListener("click", () => this.handleImageClick());
+        this.likeButton.addEventListener("click", () => this.handlers.handleLikeClick(this));
+        this.deleteButton.addEventListener("click", () => this.handlers.handleDeleteClick(this));
+        this.image.addEventListener("click", () => this.handlers.handleCardClick(this.name, this.link));
     }
 }

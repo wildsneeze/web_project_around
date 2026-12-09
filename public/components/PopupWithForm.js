@@ -5,6 +5,8 @@ export class PopupWithForm extends Popup {
         this.handleFormSubmit = handleFormSubmit;
         this.form = this.popup.querySelector(".popup__form");
         this.inputs = Array.from(this.form.querySelectorAll(".popup__input"));
+        this.submitButton = this.form.querySelector(".popup__button");
+        this.submitButtonText = this.submitButton.textContent;
     }
     getInputValues() {
         const values = {};
@@ -12,6 +14,14 @@ export class PopupWithForm extends Popup {
             values[input.name] = input.value;
         });
         return values;
+    }
+    renderLoading(isLoading, loadingText = "Guardando...") {
+        if (isLoading) {
+            this.submitButton.textContent = loadingText;
+        }
+        else {
+            this.submitButton.textContent = this.submitButtonText;
+        }
     }
     setEventListeners() {
         super.setEventListeners();

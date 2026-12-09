@@ -5,6 +5,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta content="ie=edge" http-equiv="X-UA-Compatible" />
     <title>Around The U.S.</title>
+    <link href="./images/logo.svg" rel="icon" type="image/svg+xml" />
     <link href="./pages/index.css" rel="stylesheet" />
   </head>
   <body class="page">
@@ -18,7 +19,13 @@
       </header>
       <main class="content">
         <section class="profile page__section">
-          <img class="profile__image" src="./images/avatar.jpg" alt="Foto de perfil" />
+          <button
+            aria-label="Cambiar foto de perfil"
+            class="profile__avatar-button"
+            type="button"
+          >
+            <img class="profile__image" src="./images/avatar.jpg" alt="Foto de perfil" />
+          </button>
           <div class="profile__info">
             <h1 class="profile__title">Jacques Cousteau</h1>
             <button
@@ -66,7 +73,7 @@
             <input
               class="popup__input popup__input_type_description"
               id="popup-profile-description"
-              name="description"
+              name="about"
               placeholder="Acerca de mí"
               type="text"
               required
@@ -119,6 +126,41 @@
           ></button>
           <img alt="Imagen ampliada del lugar" class="popup__image" src="#" />
           <p class="popup__caption"></p>
+        </div>
+      </div>
+      <div class="popup" id="avatar-popup">
+        <div class="popup__content popup__content_type_avatar">
+          <button
+            aria-label="Cerrar ventana emergente"
+            class="popup__close"
+            type="button"
+          ></button>
+          <h3 class="popup__title">Cambiar foto de perfil</h3>
+          <form class="popup__form" id="avatar-form" novalidate>
+            <label class="popup__field">
+            <input
+              class="popup__input popup__input_type_avatar"
+              id="popup-avatar-url"
+              name="avatar"
+              placeholder="https://somewebsite.com/someimage.jpg"
+              required
+              type="url"
+            /><span class="popup__error" id="popup-avatar-url-error"></span></label>
+            <button class="button popup__button" type="submit">Guardar</button>
+          </form>
+        </div>
+      </div>
+      <div class="popup" id="confirm-popup">
+        <div class="popup__content popup__content_type_confirm">
+          <button
+            aria-label="Cerrar ventana emergente"
+            class="popup__close"
+            type="button"
+          ></button>
+          <h3 class="popup__title">¿Estás seguro?</h3>
+          <form class="popup__form popup__form_type_confirm" id="confirm-form" novalidate>
+            <button class="button popup__button popup__button_type_confirm" type="submit">Sí</button>
+          </form>
         </div>
       </div>
     </div>

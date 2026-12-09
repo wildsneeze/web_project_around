@@ -14,8 +14,8 @@ export class Section<T> {
     this.container = document.querySelector(containerSelector) as HTMLElement;
   }
 
-  public renderItems(): void {
-    for (const item of this.items) {
+  public renderItems(items: T[] = this.items): void {
+    for (const item of items) {
       this.renderer(item);
     }
   }

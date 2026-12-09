@@ -4,8 +4,8 @@ export class Section {
         this.renderer = renderer;
         this.container = document.querySelector(containerSelector);
     }
-    renderItems() {
-        for (const item of this.items) {
+    renderItems(items = this.items) {
+        for (const item of items) {
             this.renderer(item);
         }
     }
