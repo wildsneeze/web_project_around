@@ -2,7 +2,7 @@
 
 ### Página web interactiva y adaptable donde los usuarios pueden compartir fotos de lugares que han visitado y editar su perfil.
 
-**[Proyecto en GitHub Pages](https://wildsneeze.github.io/web_project_around_es/)**
+**[Proyecto en GitHub Pages](https://wildsneeze.github.io/web_project_around/)**
 
 ## Funciones
 
@@ -42,15 +42,15 @@ Cada ventana emergente se puede cerrar de tres formas:
 
 El código está organizado en clases. Cada una tiene una sola responsabilidad y vive en su propio archivo dentro de `src/`. Ninguna clase crea instancias de otras: se comunican mediante callbacks que `index.ts` les pasa al crearlas.
 
-| Clase            | Responsabilidad                                                                  |
-| ---------------- | -------------------------------------------------------------------------------- |
-| `FormValidator`  | Valida los campos de un formulario y activa o desactiva su botón de envío.       |
+| Clase            | Responsabilidad                                                                     |
+| ---------------- | ----------------------------------------------------------------------------------- |
+| `FormValidator`  | Valida los campos de un formulario y activa o desactiva su botón de envío.          |
 | `Card`           | Crea el elemento de una tarjeta a partir de un `<template>` y gestiona sus botones. |
-| `Section`        | Renderiza una lista de elementos en un contenedor de la página.                  |
-| `Popup`          | Abre y cierra una ventana emergente (botón ✕, superposición y tecla `Esc`).      |
-| `PopupWithImage` | Hereda de `Popup` y muestra la imagen ampliada con su título.                    |
-| `PopupWithForm`  | Hereda de `Popup`, recoge los valores del formulario y los envía a un callback.  |
-| `UserInfo`       | Lee y actualiza el nombre y la descripción del perfil en la página.              |
+| `Section`        | Renderiza una lista de elementos en un contenedor de la página.                     |
+| `Popup`          | Abre y cierra una ventana emergente (botón ✕, superposición y tecla `Esc`).         |
+| `PopupWithImage` | Hereda de `Popup` y muestra la imagen ampliada con su título.                       |
+| `PopupWithForm`  | Hereda de `Popup`, recoge los valores del formulario y los envía a un callback.     |
+| `UserInfo`       | Lee y actualiza el nombre y la descripción del perfil en la página.                 |
 
 `index.ts` solo crea las instancias y conecta los eventos. La configuración de validación y las tarjetas iniciales están en `src/utils/constants.ts`.
 
